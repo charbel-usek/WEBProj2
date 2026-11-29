@@ -1,0 +1,21 @@
+<%- include('../partials/header', { title: 'Edit Category' }) %>
+
+<h1>Edit category</h1>
+
+<% if (error) { %>
+    <p class="message error"><%= error %></p>
+<% } %>
+
+<form method="POST" action="/categories/edit/<%= category._id %>" class="form">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" value="<%= category.name %>" required>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="3"><%= category.description %></textarea>
+
+    <button type="submit">Save changes</button>
+</form>
+
+<p><a href="/categories/<%= category._id %>">Cancel</a></p>
+
+<%- include('../partials/footer') %>

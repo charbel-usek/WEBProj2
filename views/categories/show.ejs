@@ -1,0 +1,38 @@
+<%- include('../partials/header', { title: category.name }) %>
+
+<h1><%= category.name %></h1>
+
+<p><%= category.description %></p>
+
+<% if (user.role === 'admin') { %>
+    <div class="actions">
+        <a class="button" href="/categories/edit/<%= category._id %>">Edit</a>
+        <form method="POST" action="/categories/delete/<%= category._id %>" class="inline">
+            <button type="submit" class="danger">Delete</button>
+        </form>
+    </div>
+<% } %>
+
+<h2>Books in this category</h2>
+<% if (category.books.length === 0) { %>
+    <p class="muted">No books in this category yet.</p>
+<% } else { %>
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Published</th>
+            <th>Pages</th>
+        </tr>
+        <% category.books.forEach((book) => { %>
+            <tr>
+                <td><a href="/books/<%= book._id %>"><%= book.title %></a></td>
+                <td><%= book.publishedYear %></td>
+                <td><%= book.pages %></td>
+            </tr>
+        <% }) %>
+    </table>
+<% } %>
+
+<p><a href="/categories">Back to categories</a></p>
+
+<%- include('../partials/footer') %>

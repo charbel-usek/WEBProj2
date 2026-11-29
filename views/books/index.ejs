@@ -1,0 +1,48 @@
+<%- include('../partials/header', { title: 'Books' }) %>
+
+<h1>Books</h1>
+
+<% if (user.role === 'admin') { %>
+    <a class="button" href="/books/new">New book</a>
+<% } %>
+
+<% if (books.length === 0) { %>
+    <p class="muted">No books yet.</p>
+<% } else { %>
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Published</th>
+            <th>Categories</th>
+            <th>Actions</th>
+        </tr>
+        <% books.forEach((book) => { %>
+            <tr>
+                <td><%= book.title %></td>
+                <td>
+                    <% if (book.author) { %>
+                        <a href="/authors/<%= book.author._id %>"><%= book.author.name %></a>
+                    <% } %>
+                </td>
+                <td><%= book.publishedYear %></td>
+                <td>
+                    <% book.categories.forEach((category) => { %>
+                        <a href="/categories/<%= category._id %>"><%= category.name %></a>
+                    <% }) %>
+                </td>
+                <td class="actions">
+                    <a class="button" href="/books/<%= book._id %>">View</a>
+                    <% if (user.role === 'admin') { %>
+                        <a class="button" href="/books/edit/<%= book._id %>">Edit</a>
+                        <form method="POST" action="/books/delete/<%= book._id %>" class="inline">
+                            <button type="submit" class="danger">Delete</button>
+                        </form>
+                    <% } %>
+                </td>
+            </tr>
+        <% }) %>
+    </table>
+<% } %>
+
+<%- include('../partials/footer') %>

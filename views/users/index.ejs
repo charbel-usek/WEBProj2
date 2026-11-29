@@ -1,0 +1,37 @@
+<%- include('../partials/header', { title: 'Users' }) %>
+
+<h1>Users</h1>
+
+<% if (error) { %>
+    <p class="message error"><%= error %></p>
+<% } %>
+
+<table>
+    <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Created</th>
+        <th>Actions</th>
+    </tr>
+    <% users.forEach((account) => { %>
+        <tr>
+            <td><%= account.username %></td>
+            <td><%= account.email %></td>
+            <td><%= account.role %></td>
+            <td><%= account.createdAt.toLocaleDateString() %></td>
+            <td class="actions">
+                <% if (account._id.toString() === user.userId) { %>
+                    <span class="muted">This is you</span>
+                <% } else { %>
+                    <a class="button" href="/users/edit/<%= account._id %>">Change role</a>
+                    <form method="POST" action="/users/delete/<%= account._id %>" class="inline">
+                        <button type="submit" class="danger">Delete</button>
+                    </form>
+                <% } %>
+            </td>
+        </tr>
+    <% }) %>
+</table>
+
+<%- include('../partials/footer') %>

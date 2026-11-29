@@ -1,0 +1,41 @@
+# CI/CD pipeline: on every push to main, check the code, then tell Render to deploy the new version.
+name: CI/CD - Deploy to Render
+
+# Run this workflow whenever commits are pushed to the main branch
+on:
+  push:
+    branches: [main]
+
+jobs:
+  check-and-deploy:
+    # GitHub gives us a fresh Ubuntu Linux machine for each run
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Download the repository's code onto that machine
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      # 2. Install Node.js 22 and cache npm downloads so later runs are faster
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # 3. Install exactly the package versions listed in package-lock.json
+      - name: Install dependencies
+        run: npm ci
+
+      # 4. Basic CI check: every JavaScript file must have valid syntax (node --check only parses, it does not run)
+      - name: Check JavaScript syntax
+        run: |
+          node --check server.js
+          for file in controllers/*.js routes/*.js models/*.js middleware/*.js; do
+            node --check "$file"
+          done
+
+      # 5. Only reached if every step above passed: call Render's deploy hook so Render redeploys the app.
+      #    The URL is a secret (anyone who has it can trigger a deploy), so it is stored in GitHub Secrets.
+      - name: Trigger the Render deploy
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"

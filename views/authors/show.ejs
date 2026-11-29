@@ -1,0 +1,43 @@
+<%- include('../partials/header', { title: author.name }) %>
+
+<h1><%= author.name %></h1>
+
+<% if (error) { %>
+    <p class="message error"><%= error %></p>
+<% } %>
+
+<p><strong>Nationality:</strong> <%= author.nationality %></p>
+<p><strong>Birth year:</strong> <%= author.birthYear %></p>
+
+<% if (user.role === 'admin') { %>
+    <div class="actions">
+        <a class="button" href="/authors/edit/<%= author._id %>">Edit</a>
+        <form method="POST" action="/authors/delete/<%= author._id %>" class="inline">
+            <button type="submit" class="danger">Delete</button>
+        </form>
+    </div>
+<% } %>
+
+<h2>Books by <%= author.name %></h2>
+<% if (books.length === 0) { %>
+    <p class="muted">This author has no books yet.</p>
+<% } else { %>
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Published</th>
+            <th>Pages</th>
+        </tr>
+        <% books.forEach((book) => { %>
+            <tr>
+                <td><a href="/books/<%= book._id %>"><%= book.title %></a></td>
+                <td><%= book.publishedYear %></td>
+                <td><%= book.pages %></td>
+            </tr>
+        <% }) %>
+    </table>
+<% } %>
+
+<p><a href="/authors">Back to authors</a></p>
+
+<%- include('../partials/footer') %>

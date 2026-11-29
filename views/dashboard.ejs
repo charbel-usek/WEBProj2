@@ -1,0 +1,21 @@
+<%- include('partials/header', { title: 'Dashboard' }) %>
+
+<h1>Dashboard</h1>
+<p>Welcome, <strong><%= user.username %></strong>. You are logged in as <strong><%= user.role %></strong>.</p>
+
+<div class="cards">
+    <a class="card" href="/authors"><span class="number"><%= authorCount %></span>Authors</a>
+    <a class="card" href="/books"><span class="number"><%= bookCount %></span>Books</a>
+    <a class="card" href="/categories"><span class="number"><%= categoryCount %></span>Categories</a>
+    <% if (user.role === 'admin') { %>
+        <a class="card" href="/users"><span class="number"><%= userCount %></span>Users</a>
+    <% } %>
+</div>
+
+<% if (user.role === 'admin') { %>
+    <p>As an admin you can create, edit and delete authors, books and categories, and manage users.</p>
+<% } else { %>
+    <p class="muted">You can browse the library. Only admins can make changes.</p>
+<% } %>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Library Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/dashboard" class="brand">Library Dashboard</a>
+            <% if (typeof user !== 'undefined' && user) { %>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/authors">Authors</a>
+                <a href="/books">Books</a>
+                <a href="/categories">Categories</a>
+                <% if (user.role === 'admin') { %>
+                    <a href="/users">Users</a>
+                <% } %>
+                <span class="who">Logged in as <%= user.username %> (<%= user.role %>)</span>
+                <form method="POST" action="/logout" class="inline">
+                    <button type="submit" class="link-button">Logout</button>
+                </form>
+            <% } else { %>
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            <% } %>
+        </nav>
+    </header>
+    <main>

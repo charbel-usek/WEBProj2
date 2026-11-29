@@ -1,0 +1,25 @@
+{
+    "name": "library-dashboard",
+    "version": "1.0.0",
+    "description": "CSC456 Project 2 - Library Management Dashboard (Express, MongoDB/Mongoose, EJS, JWT authentication)",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "seed": "node seed.js"
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "bcrypt": "^6.0.0",
+        "cookie-parser": "^1.4.7",
+        "dotenv": "^18.0.10",
+        "ejs": "^7.0.2",
+        "express": "^5.2.1",
+        "express-rate-limit": "^8.7.5",
+        "jsonwebtoken": "^9.0.3",
+        "mongoose": "^9.11.2"
+    }
+}

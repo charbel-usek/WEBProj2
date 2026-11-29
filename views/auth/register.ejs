@@ -1,0 +1,25 @@
+<%- include('../partials/header', { title: 'Register' }) %>
+
+<h1>Create an account</h1>
+
+<% if (error) { %>
+    <p class="message error"><%= error %></p>
+<% } %>
+
+<!-- There is no role field: every new account is a normal user -->
+<form method="POST" action="/register" class="form">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" value="<%= username %>" minlength="3" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" value="<%= email %>" required>
+
+    <label for="password">Password (at least 6 characters)</label>
+    <input type="password" id="password" name="password" minlength="6" required>
+
+    <button type="submit">Register</button>
+</form>
+
+<p>Already have an account? <a href="/login">Log in</a></p>
+
+<%- include('../partials/footer') %>

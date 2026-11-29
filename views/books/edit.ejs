@@ -1,0 +1,43 @@
+<%- include('../partials/header', { title: 'Edit Book' }) %>
+
+<h1>Edit book</h1>
+
+<% if (error) { %>
+    <p class="message error"><%= error %></p>
+<% } %>
+
+<form method="POST" action="/books/edit/<%= book._id %>" class="form">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" value="<%= book.title %>" required>
+
+    <label for="publishedYear">Published year</label>
+    <input type="number" id="publishedYear" name="publishedYear" value="<%= book.publishedYear %>" min="0">
+
+    <label for="pages">Pages</label>
+    <input type="number" id="pages" name="pages" value="<%= book.pages %>" min="1">
+
+    <label for="author">Author</label>
+    <select id="author" name="author" required>
+        <option value="">-- choose an author --</option>
+        <% authors.forEach((author) => { %>
+            <option value="<%= author._id %>" <% if (book.author && book.author.toString() === author._id.toString()) { %>selected<% } %>><%= author.name %></option>
+        <% }) %>
+    </select>
+
+    <label>Categories</label>
+    <div class="checkbox-list">
+        <% const selectedIds = (book.categories || []).map((id) => id.toString()); %>
+        <% categories.forEach((category) => { %>
+            <label>
+                <input type="checkbox" name="categories" value="<%= category._id %>" <% if (selectedIds.includes(category._id.toString())) { %>checked<% } %>>
+                <%= category.name %>
+            </label>
+        <% }) %>
+    </div>
+
+    <button type="submit">Save changes</button>
+</form>
+
+<p><a href="/books/<%= book._id %>">Cancel</a></p>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,45 @@
+<%- include('../partials/header', { title: 'Categories of ' + book.title }) %>
+
+<h1>Categories of "<%= book.title %>"</h1>
+<p class="muted">Adding or removing a category here updates both the book and the category.</p>
+
+<h2>Current categories</h2>
+<% if (book.categories.length === 0) { %>
+    <p class="muted">This book is not in any category yet.</p>
+<% } else { %>
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>Action</th>
+        </tr>
+        <% book.categories.forEach((category) => { %>
+            <tr>
+                <td><a href="/categories/<%= category._id %>"><%= category.name %></a></td>
+                <td>
+                    <form method="POST" action="/books/<%= book._id %>/categories/remove/<%= category._id %>" class="inline">
+                        <button type="submit" class="danger">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        <% }) %>
+    </table>
+<% } %>
+
+<h2>Add a category</h2>
+<% if (otherCategories.length === 0) { %>
+    <p class="muted">This book is already in every category.</p>
+<% } else { %>
+    <form method="POST" action="/books/<%= book._id %>/categories/add" class="form">
+        <label for="categoryId">Category</label>
+        <select id="categoryId" name="categoryId" required>
+            <% otherCategories.forEach((category) => { %>
+                <option value="<%= category._id %>"><%= category.name %></option>
+            <% }) %>
+        </select>
+        <button type="submit">Add</button>
+    </form>
+<% } %>
+
+<p><a href="/books/<%= book._id %>">Back to the book</a></p>
+
+<%- include('../partials/footer') %>

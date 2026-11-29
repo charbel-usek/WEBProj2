@@ -1,0 +1,24 @@
+<%- include('../partials/header', { title: 'Edit Author' }) %>
+
+<h1>Edit author</h1>
+
+<% if (error) { %>
+    <p class="message error"><%= error %></p>
+<% } %>
+
+<form method="POST" action="/authors/edit/<%= author._id %>" class="form">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" value="<%= author.name %>" required>
+
+    <label for="nationality">Nationality</label>
+    <input type="text" id="nationality" name="nationality" value="<%= author.nationality %>">
+
+    <label for="birthYear">Birth year</label>
+    <input type="number" id="birthYear" name="birthYear" value="<%= author.birthYear %>" min="0">
+
+    <button type="submit">Save changes</button>
+</form>
+
+<p><a href="/authors/<%= author._id %>">Cancel</a></p>
+
+<%- include('../partials/footer') %>

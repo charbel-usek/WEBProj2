@@ -1,0 +1,38 @@
+<%- include('../partials/header', { title: 'Authors' }) %>
+
+<h1>Authors</h1>
+
+<% if (user.role === 'admin') { %>
+    <a class="button" href="/authors/new">New author</a>
+<% } %>
+
+<% if (authors.length === 0) { %>
+    <p class="muted">No authors yet.</p>
+<% } else { %>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Nationality</th>
+            <th>Birth year</th>
+            <th>Actions</th>
+        </tr>
+        <% authors.forEach((author) => { %>
+            <tr>
+                <td><%= author.name %></td>
+                <td><%= author.nationality %></td>
+                <td><%= author.birthYear %></td>
+                <td class="actions">
+                    <a class="button" href="/authors/<%= author._id %>">View</a>
+                    <% if (user.role === 'admin') { %>
+                        <a class="button" href="/authors/edit/<%= author._id %>">Edit</a>
+                        <form method="POST" action="/authors/delete/<%= author._id %>" class="inline">
+                            <button type="submit" class="danger">Delete</button>
+                        </form>
+                    <% } %>
+                </td>
+            </tr>
+        <% }) %>
+    </table>
+<% } %>
+
+<%- include('../partials/footer') %>

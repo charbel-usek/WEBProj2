@@ -1,0 +1,227 @@
+/* Library Dashboard styles: simple and readable, works on a phone too */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: #f4f6f8;
+    color: #222;
+    line-height: 1.5;
+}
+
+/* Top navigation bar */
+header {
+    background-color: #2c3e50;
+}
+
+nav {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+nav .brand {
+    font-weight: bold;
+    margin-right: auto;
+}
+
+nav .who {
+    color: #cfd8dc;
+    font-size: 14px;
+}
+
+/* Page content */
+main {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 6px;
+}
+
+h1 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+a {
+    color: #2c6fb0;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    padding: 10px;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+    vertical-align: top;
+}
+
+th {
+    background-color: #ecf0f1;
+}
+
+/* Forms */
+.form {
+    max-width: 450px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.checkbox-list label {
+    font-weight: normal;
+    margin-top: 6px;
+}
+
+.checkbox-list input {
+    width: auto;
+    margin-right: 6px;
+}
+
+/* Buttons and button-looking links */
+button,
+.button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 14px;
+    background-color: #2c6fb0;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+    background-color: #245a8f;
+}
+
+button.danger {
+    background-color: #c0392b;
+}
+
+button.danger:hover {
+    background-color: #992d22;
+}
+
+/* Small buttons and forms inside table rows */
+td .button,
+td button,
+.actions .button,
+.actions button {
+    margin-top: 0;
+    padding: 4px 10px;
+    font-size: 13px;
+}
+
+form.inline {
+    display: inline;
+}
+
+nav button.link-button {
+    margin: 0;
+    padding: 4px 10px;
+    background-color: transparent;
+    border: 1px solid #cfd8dc;
+}
+
+/* Success and error messages */
+.message {
+    padding: 10px 14px;
+    border-radius: 4px;
+}
+
+.message.success {
+    background-color: #e3f5e8;
+    color: #1e6b34;
+}
+
+.message.error {
+    background-color: #fdecea;
+    color: #9b2c22;
+}
+
+/* Dashboard cards */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.card {
+    flex: 1 1 180px;
+    padding: 20px;
+    background-color: #ecf0f1;
+    border-radius: 6px;
+    text-align: center;
+    text-decoration: none;
+    color: #2c3e50;
+}
+
+.card .number {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.muted {
+    color: #777;
+}
+
+/* Small screens: less padding and let wide tables scroll */
+@media (max-width: 600px) {
+    main {
+        margin: 0;
+        padding: 12px;
+        border-radius: 0;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
