@@ -104,7 +104,7 @@ All four models use `{ timestamps: true }` (`createdAt`, `updatedAt`).
    ```
 6. Open **http://localhost:3000**.
 
-**Re-seeding:** `npm run seed` empties the database with `dropDatabase()`, which also removes the unique indexes (unique names and emails). Mongoose rebuilds them when the server starts, so **restart the server after every re-seed**.
+**Re-seeding:** `npm run seed` clears the app's users, books, authors and categories before recreating the demo data. It preserves indexes and doesn't require permission to drop the database. Don't run it on data you want to keep.
 
 ### Demo accounts (after `npm run seed`)
 

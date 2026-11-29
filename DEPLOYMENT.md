@@ -38,7 +38,7 @@ Do the parts **in this order**. Each step says what to click. Menu names on thes
    4. Change `.env` back to `mongodb://localhost:27017/library_dashboard` if you want to keep developing locally.
    5. Write the Atlas string in `SUBMISSION.txt` (never in a committed file).
 
-**Seed Atlas before you create the Render service (Part 3).** Seeding drops the database, which also removes the unique indexes on names and emails; the server rebuilds them when it starts. If you seed again later, restart the Render service afterwards (Part 6, "Duplicate names are accepted").
+**Seed Atlas before you create the Render service (Part 3).** Seeding replaces the app's users, books, authors and categories with the demo data, while preserving indexes. If you seed again later, it replaces those collections' contents again.
 
 ---
 
@@ -134,7 +134,7 @@ If a step fails (red ✗), Render is **not** called, so a broken commit never re
 | Actions fails at **Check JavaScript syntax** | The log names the file and line. Run `node --check thatfile.js` locally, fix, commit, push. |
 | Push works but Render deploys twice, or deploys without Actions | Auto-Deploy is still on (Part 3, step 6). |
 | Login says "Too many attempts" | The rate limiter allows 10 login / register attempts per 15 minutes per IP. Wait 15 minutes, or **Manual Deploy → Restart service** (the counter lives in memory). |
-| Duplicate names or emails are accepted | You re-seeded while the server was running, which dropped the unique indexes. Restart the service: **Manual Deploy → Restart service**. |
+| Duplicate names or emails are accepted | The MongoDB unique indexes may be missing. Restart the service so Mongoose can create the indexes, then check the service logs for index errors. |
 
 ---
 

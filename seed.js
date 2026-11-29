@@ -17,8 +17,13 @@ async function main() {
         await mongoose.connect(process.env.MONGODB_URI);
         console.log('Connected to MongoDB');
 
-        // Start from an empty database
-        await mongoose.connection.dropDatabase();
+        // Clear only the app's collections; Atlas read/write users cannot drop the database.
+        await Promise.all([
+            Book.deleteMany({}),
+            Category.deleteMany({}),
+            Author.deleteMany({}),
+            User.deleteMany({})
+        ]);
 
         // Users: the first admin comes from .env, plus a normal user to demo the 'user' role
         const adminHash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
